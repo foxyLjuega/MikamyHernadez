@@ -1,0 +1,209 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "Pixelify Sans", sans-serif;
+    overflow: hidden;
+}
+
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+#envelope {
+    width: 200px;
+    max-width: 60vw;
+    animation: pulse 1.5s infinite;
+}
+
+#letter-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.letter-window {
+
+    width: 90vw;
+    max-width: 800px;
+
+    min-height: 520px;
+    height: auto;
+
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 180px 25px 40px;
+
+    gap: 15px;
+
+    transform: scale(1.2);
+    opacity: 0;
+    transition: .6s;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(24px,4vw,34px);
+}
+
+p {
+    font-size: clamp(22px,4vw,40px);
+}
+
+.cat {
+    width: min(250px,60vw);
+    transition: .4s;
+}
+
+.letter-window.final .cat {
+    width: min(180px,45vw);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    width: 120px;
+    max-width: 28vw;
+    cursor: pointer;
+    user-select: none;
+}
+
+.yes-btn {
+    transition: .3s;
+}
+
+.no-btn {
+    cursor: default;
+    transition: transform .2s;
+}
+
+.final-text {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: clamp(18px,3vw,24px);
+    background: rgba(255,255,255,.55);
+    border-radius: 15px;
+    width: 85%;
+    line-height: 1.5;
+}
+
+/* ========================= */
+/*        CELULARES          */
+/* ========================= */
+
+@media (max-width:768px){
+
+    #envelope{
+        width:160px;
+    }
+
+    #envelope-container p{
+        font-size:26px;
+    }
+
+    .letter-window{
+
+        width:95vw;
+
+        min-height:430px;
+
+        padding-top:120px;
+
+        background-size:100% auto;
+    }
+
+    h1{
+        font-size:22px;
+    }
+
+    .cat{
+        width:150px;
+    }
+
+    .btn{
+        width:85px;
+    }
+
+    .buttons{
+        gap:15px;
+    }
+
+    .final-text{
+        width:90%;
+        font-size:17px;
+    }
+
+}
+
+
+
+@media (max-width:480px){
+
+    .letter-window{
+
+        padding-top:90px;
+
+    }
+
+    h1{
+        font-size:19px;
+    }
+
+    .cat{
+        width:120px;
+    }
+
+    .btn{
+        width:70px;
+    }
+
+    #envelope-container p{
+        font-size:20px;
+    }
+
+}
